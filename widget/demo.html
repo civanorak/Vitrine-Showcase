@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vitrin — yerel widget demosu</title>
+  <meta name="theme-color" content="#c73e2e" />
+  <style>
+    :root { --accent: #c73e2e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #16161a; background: #fff; line-height: 1.5; }
+    header, section { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
+    section { border-top: 1px solid #eee; }
+    h1 { font-size: 40px; margin: 0 0 8px; }
+    h2 { font-size: 24px; margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .systems { display: flex; gap: 16px; overflow-x: auto; }
+    .panel { min-width: 260px; padding: 20px; border: 1px solid #eee; border-radius: 12px; }
+    .hint { max-width: 760px; margin: 0 auto; padding: 16px 24px; color: #6b6b73; font-size: 14px; }
+  </style>
+  <!--
+    Local demo only. This inline script mocks the two endpoints the widget calls
+    so the FULL flow (toggle → section bubble → reason sheet → optional text)
+    works with no server, no Neon, no Vercel. It is NOT part of the widget and
+    never ships — a real host page adds only the one <script defer> line below.
+  -->
+  <script>
+    (function () {
+      var CONFIG = {
+        site: "civanorak",
+        reasons: [
+          { key: "begendim",      emoji: "👍", label: "beğendim" },
+          { key: "anlamadim",     emoji: "🤔", label: "anlamadım" },
+          { key: "fazla_uzun",    emoji: "📉", label: "fazla uzun" },
+          { key: "tasarim_zayif", emoji: "🎨", label: "tasarım zayıf" },
+          { key: "yavas",         emoji: "🐌", label: "yavaş" }
+        ],
+        counts: { hero: 12, kimim: 3, "systems/intro": 6 }
+      };
+      var real = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        var url = typeof input === "string" ? input : (input && input.url) || "";
+        if (url.indexOf("/api/config") !== -1)
+          return Promise.resolve(new Response(JSON.stringify(CONFIG), { status: 200, headers: { "content-type": "application/json" } }));
+        if (url.indexOf("/api/pin") !== -1)
+          return Promise.resolve(new Response(JSON.stringify({ id: Math.floor(Math.random() * 1e6) }), { status: 201 }));
+        if (url.indexOf("/api/comment") !== -1)
+          return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+        return real(input, init);
+      };
+    })();
+  </script>
+</head>
+<body>
+  <header data-vitrin-section="hero">
+    <h1>Civan Orak</h1>
+    <p>Software engineer. Bu sayfa widget'ı yerelde denemek için sahte bir host.</p>
+  </header>
+
+  <section data-vitrin-section="kimim">
+    <h2>Kimim</h2>
+    <p>Bir bölüm. Sağ alttaki <strong>Eleştir</strong> düğmesine bas, sonra bir balona dokun.</p>
+  </section>
+
+  <section data-vitrin-section="systems/intro">
+    <h2>Systems</h2>
+    <p>Yatay kayan bölüm — <code>getBoundingClientRect</code> ile anlık konumlanmayı test eder.</p>
+    <div class="systems">
+      <div class="panel">Orkestra</div>
+      <div class="panel">Agora</div>
+      <div class="panel">Vitrin</div>
+      <div class="panel">Daha fazla…</div>
+    </div>
+  </section>
+
+  <p class="hint">İpucu: <code>?review=1</code> ekleyerek inceleme modunu otomatik açabilirsin.</p>
+
+  <!-- The ONLY line a real host adds. Everything above is demo scaffolding. -->
+  <script defer src="../dist/v1.js" data-vitrin-site="civanorak"></script>
+</body>
+</html>

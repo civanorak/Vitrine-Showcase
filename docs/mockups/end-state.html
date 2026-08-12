@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vitrin — End State Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+/*  Vitrin — end-state mockup, rendered against the REAL portfolio content
+    (sections: hero, kimim, systems/orkestra, systems/agora, yetkinlikler,
+    how, iletisim) and the real palette from portfolio/src/style.css.
+
+    Four surfaces:
+      1. Host site with critique mode ON   → widget/src/mode.ts
+      2. Dashboard inbox                    → admin/, TECHNICAL-SPEC §6
+      3. Heatmap                            → admin/, the primary analytic output
+      4. Public changelog on the host site  → GET /api/changelog
+
+    All numbers are illustrative. Use this as the visual target when
+    implementing; it is not a pixel contract.                                */
+:root{
+  --paper:#f6f3ec; --ink:#171512; --gra:#6e6a61; --hair:#e3dfd5;
+  --verm:#c73e2e; --acc:#2b4c7e; --jade:#2e6e5e;
+  --fd:"Instrument Serif",Georgia,serif;
+  --fb:"Inter",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:44px 28px 76px;background:#fbfaf7;font-family:var(--fb);color:var(--ink)}
+.page{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1{font:400 34px/1.15 var(--fd);margin:0 0 6px}
+.lede{font:400 13.5px/1.6 var(--fb);color:var(--gra);margin:0 0 8px;max-width:64ch}
+.cap{font:600 10px/1 var(--fb);letter-spacing:1.5px;color:#9b978d;margin-bottom:9px}
+.cap b{color:var(--ink)}
+.note{font:400 11.5px/1.55 var(--fb);color:var(--gra);margin:9px 0 0}
+.note code{font:500 10px var(--fm)}
+
+.site{background:#efece4;border:1px solid var(--hair);border-radius:8px;padding:16px 18px 14px;position:relative}
+.eb{font:500 8px/1 var(--fm);letter-spacing:1.5px;color:var(--gra)}
+.hd{font:400 22px/1.13 var(--fd);margin:8px 0 6px}
+.hd em{font-style:italic}
+.sb{font:400 10px/1.5 var(--fb);color:var(--gra);max-width:70%;margin:0}
+.srow{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hair);margin-top:9px;padding-top:7px}
+.slab{font:500 8px/1 var(--fm);letter-spacing:1.4px;color:var(--gra)}
+.pc{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--verm);color:var(--verm);
+    background:rgba(255,255,255,.85);border-radius:12px;padding:2px 7px;font:500 8.5px var(--fm)}
+.pc.q{border-style:dashed;opacity:.5}
+.tg{position:absolute;right:14px;bottom:12px;display:inline-flex;align-items:center;gap:5px;
+    border:1px solid var(--verm);background:#fdf2f0;color:var(--verm);border-radius:20px;
+    padding:4px 10px;font:500 8.5px var(--fm);letter-spacing:.7px}
+.tg i{width:5px;height:5px;border-radius:50%;background:var(--verm);display:block}
+
+.app{background:#fff;border:1px solid var(--hair);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:158px 1fr}
+@media(max-width:660px){.app{grid-template-columns:1fr}}
+.side{background:var(--paper);border-right:1px solid var(--hair);padding:14px 12px}
+.brand{font:400 16px/1 var(--fd)}
+.brand span{font:500 7.5px var(--fm);letter-spacing:1.4px;color:var(--gra);display:block;margin-top:4px}
+.nav{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+.nv{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:5px;
+    font:500 11px var(--fb);color:var(--gra)}
+.nv.on{background:var(--ink);color:#fff}
+.nv b{font:500 9.5px var(--fm)}
+.nv .pill{background:var(--verm);color:#fff;border-radius:9px;padding:1px 6px;font:500 9px var(--fm)}
+.main{padding:14px 16px 16px}
+.tally{display:flex;gap:26px;border-bottom:1px solid var(--hair);padding-bottom:11px;margin-bottom:12px}
+.tally div span{display:block;font:400 20px/1 var(--fd)}
+.tally div em{display:block;font:500 7.5px/1 var(--fm);letter-spacing:1.2px;color:var(--gra);font-style:normal;margin-top:5px}
+.pin{border:1px solid var(--hair);border-radius:6px;padding:9px 10px;margin-bottom:7px}
+.ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sec{font:500 8.5px var(--fm);background:var(--paper);border:1px solid var(--hair);border-radius:4px;padding:2px 6px}
+.rsn{font:400 10.5px var(--fb)}
+.meta{margin-left:auto;font:400 9px var(--fm);color:#a8a49a}
+.cmt{font:400 11px/1.5 var(--fb);color:var(--gra);margin:7px 0 0;padding-left:9px;border-left:2px solid var(--hair)}
+.acts{display:flex;gap:6px;margin-top:9px;align-items:center}
+.bt{border:1px solid var(--hair);border-radius:4px;padding:3.5px 9px;font:500 9.5px var(--fb);color:var(--gra)}
+.bt.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.bt.lnk{border:0;color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+
+.hm{background:#fff;border:1px solid var(--hair);border-radius:8px;padding:14px 16px 15px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:center;padding:6px 4px;font:500 10px var(--fm)}
+th{font:500 8px var(--fm);letter-spacing:.8px;color:var(--gra)}
+th.rw,td.rw{text-align:left;font:500 9.5px var(--fm);white-space:nowrap;padding-right:10px}
+td{border:1px solid #f0ede5}
+.c0{background:#fff;color:#d5d1c7}.c1{background:#faeae7}.c2{background:#f3cfc8}
+.c3{background:#e8a89c;color:#fff}.c4{background:#d4705f;color:#fff}.cg{background:#e4efe9}
+.leg{font:400 9.5px var(--fm);color:var(--gra);margin-top:9px;display:flex;gap:14px;flex-wrap:wrap}
+
+.cl{background:var(--paper);border:1px solid var(--hair);border-radius:8px;padding:17px 19px 18px}
+.ct{display:flex;gap:26px;border-bottom:1px solid var(--hair);padding-bottom:11px;margin:11px 0 14px}
+.ct div span{display:block;font:400 24px/1 var(--fd)}
+.ct div em{display:block;font:500 7.5px/1 var(--fm);letter-spacing:1.2px;color:var(--gra);font-style:normal;margin-top:5px}
+.ent{border-left:2px solid var(--verm);padding-left:13px;margin-bottom:15px}
+.ent:last-of-type{margin-bottom:0}
+.eq{font:italic 400 12.5px/1.5 var(--fd);margin:0 0 7px}
+.ed{font:400 10.5px/1.55 var(--fb);color:var(--gra);margin:0 0 6px}
+.ed b{color:var(--ink);font-weight:600}
+.ep{font:400 9px var(--fm);color:var(--verm)}
+.tagline{font:400 10px/1.5 var(--fb);color:var(--gra);margin:13px 0 0;padding-top:11px;border-top:1px solid var(--hair)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div>
+  <h1>Vitrin — bitmiş hâli</h1>
+  <p class="lede">Dört yüzey, gerçek portfolyo içeriği ve gerçek paletle. Uygulama sırasında görsel hedef budur; piksel sözleşmesi değildir. Sayılar temsilîdir.</p>
+</div>
+
+<div>
+  <div class="cap">1 · <b>SİTEN</b> — ELEŞTİRİ MODU AÇIK · ziyaretçinin gördüğü</div>
+  <div class="site">
+    <div class="eb">CİVAN ORAK — YAZILIM MÜHENDİSLİĞİ ÖĞRENCİSİ</div>
+    <div class="hd">Yapay zekâ ajanlarının <em>gerçek iş</em> yaptığı sistemler kuruyorum.</div>
+    <p class="sb">E-ticaret sitelerini uçtan uca denetleyen 14 ajanlı Orkestra'yı ve mağazaları ajanlara okunur kılan Agora'yı tek başıma üretime aldım.</p>
+    <div class="srow"><span class="slab">HERO</span><span class="pc">📌 14</span></div>
+    <div class="srow"><span class="slab">/ 01 — KİMİM</span><span class="pc">📌 6</span></div>
+    <div class="srow"><span class="slab">/ 02 — SİSTEMLER · ORKESTRA</span><span class="pc">📌 9</span></div>
+    <div class="srow"><span class="slab">/ 02 — SİSTEMLER · AGORA</span><span class="pc">📌 5</span></div>
+    <div class="srow"><span class="slab">/ 03 — NELER YAPABİLİRİM</span><span class="pc">📌 11</span></div>
+    <div class="srow"><span class="slab">/ 04 — NASIL ÇALIŞIYORUM</span><span class="pc q">📌 2</span></div>
+    <div class="srow" style="padding-bottom:22px"><span class="slab">/ 05 — İLETİŞİM</span><span class="pc q">📌 1</span></div>
+    <div class="tg"><i></i>ELEŞTİRİ MODU AÇIK</div>
+  </div>
+  <p class="note">Sadece <b>sayılar</b> görünür — hiçbir ziyaretçi başkasının yazdığını göremez (D5). Bu gizlilik tercihi değil sinyal tercihidir: gören kişi etkilenir, etkilenen kişi bağımsız veri üretmez.</p>
+</div>
+
+<div>
+  <div class="cap">2 · <b>PANELİN</b> — GELEN KUTUSU · sadece sen</div>
+  <div class="app">
+    <div class="side">
+      <div class="brand">Vitrin<span>CIVANORAK</span></div>
+      <div class="nav">
+        <div class="nv on">Gelen kutusu <span class="pill">9</span></div>
+        <div class="nv">Heatmap</div>
+        <div class="nv">Çalışma listesi <b>4</b></div>
+        <div class="nv">Yayınlanan <b>11</b></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="tally">
+        <div><span>63</span><em>TOPLAM</em></div>
+        <div><span>9</span><em>YENİ</em></div>
+        <div><span>11</span><em>YAYINDA</em></div>
+        <div><span>17%</span><em>UYGULAMA ORANI</em></div>
+      </div>
+      <div class="pin">
+        <div class="ph"><span class="sec">hero</span><span class="rsn">🤔 anlamadım</span><span class="meta">2 sa · 📱 390px</span></div>
+        <p class="cmt">"Gerçek iş yapan sistemler" ne demek anlamadım, somut bir örnek ilk cümlede olmalı.</p>
+        <div class="acts"><span class="bt pri">kabul et</span><span class="bt">ele</span><span class="bt lnk">sitede göster ↗</span></div>
+      </div>
+      <div class="pin">
+        <div class="ph"><span class="sec">systems/orkestra</span><span class="rsn">🤔 anlamadım</span><span class="meta">5 sa · 🖥 1440px</span></div>
+        <p class="cmt">1.837 test etkileyici ama neyi test ettiğini anlamadım. Sayı tek başına bir şey söylemiyor.</p>
+        <div class="acts"><span class="bt pri">kabul et</span><span class="bt">ele</span><span class="bt lnk">sitede göster ↗</span></div>
+      </div>
+      <div class="pin">
+        <div class="ph"><span class="sec">yetkinlikler</span><span class="rsn">🎨 tasarım zayıf</span><span class="meta">7 sa · 📱 414px</span></div>
+        <p class="cmt">Dört kutu birbirinin aynısı gibi duruyor, hangisinin önemli olduğunu çıkaramadım.</p>
+        <div class="acts"><span class="bt pri">kabul et</span><span class="bt">ele</span><span class="bt lnk">sitede göster ↗</span></div>
+      </div>
+      <div class="pin">
+        <div class="ph"><span class="sec">systems</span><span class="rsn">🐌 yavaş / takıldı</span><span class="meta">9 sa · 📱 375px</span></div>
+        <p class="cmt">Yatay kaydırma telefonda takılıyor, iki panelden sonra devam edemedim.</p>
+        <div class="acts"><span class="bt pri">kabul et</span><span class="bt">ele</span><span class="bt lnk">sitede göster ↗</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Portfolyo <b>hiçbir yere taşınmaz</b> — panelde site render edilmez, iframe yoktur (bkz. DECISIONS · review surfaces). Mekânsal bağlamı <b>"sitede göster ↗"</b> verir: gerçek siteyi <code>?admin=1#hero</code> ile açıp ilgili bölüme kaydırır.</p>
+</div>
+
+<div>
+  <div class="cap">3 · <b>HEATMAP</b> — sistemin asıl analitik çıktısı</div>
+  <div class="hm">
+    <table>
+      <tr><th class="rw">BÖLÜM</th><th>👍</th><th>🤔</th><th>📉</th><th>🎨</th><th>🐌</th><th style="color:var(--ink)">Σ</th></tr>
+      <tr><td class="rw">hero</td><td class="cg">3</td><td class="c4">8</td><td class="c1">2</td><td class="c0">0</td><td class="c1">1</td><td>14</td></tr>
+      <tr><td class="rw">kimim</td><td class="cg">2</td><td class="c1">1</td><td class="c2">3</td><td class="c0">0</td><td class="c0">0</td><td>6</td></tr>
+      <tr><td class="rw">systems/orkestra</td><td class="cg">4</td><td class="c2">3</td><td class="c1">1</td><td class="c0">0</td><td class="c1">1</td><td>9</td></tr>
+      <tr><td class="rw">systems/agora</td><td class="cg">3</td><td class="c1">2</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td>5</td></tr>
+      <tr><td class="rw">yetkinlikler</td><td class="c0">0</td><td class="c1">2</td><td class="c1">1</td><td class="c4">8</td><td class="c0">0</td><td>11</td></tr>
+      <tr><td class="rw">how</td><td class="cg">1</td><td class="c1">1</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td>2</td></tr>
+      <tr><td class="rw">iletisim</td><td class="cg">1</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td>1</td></tr>
+    </table>
+    <div class="leg"><span>🤔 anlamadım</span><span>📉 fazla uzun</span><span>🎨 tasarım zayıf</span><span>🐌 yavaş</span><span style="color:var(--jade)">👍 beğendim</span></div>
+  </div>
+  <p class="note">Tek tek yorumlar fikirdir; bu tablo <b>desen</b>dir. İki kırmızı hücre ne yapılacağını söyler: hero anlaşılmıyor (8), yetkinlikler görsel olarak çalışmıyor (8). Oylamaya ihtiyaç yoktur — önceliği bu matris verir.</p>
+</div>
+
+<div>
+  <div class="cap">4 · <b>SİTENDE DEĞİŞİM KAYDI</b> — ürünün asıl çıktısı, herkese açık</div>
+  <div class="cl">
+    <span class="slab">/ 06 — DEĞİŞİM KAYDI</span>
+    <div class="ct">
+      <div><span>63</span><em>ELEŞTİRİ ALINDI</em></div>
+      <div><span>11</span><em>UYGULANDI</em></div>
+      <div><span>4</span><em>SIRADA</em></div>
+    </div>
+    <div class="ent">
+      <p class="eq">"Gerçek iş yapan sistemler" ne demek anlamadım, somut bir örnek ilk cümlede olmalı.</p>
+      <p class="ed"><b>Yaptığım:</b> Hero başlığını somutlaştırdım, Orkestra örneğini ilk cümleye taşıdım.</p>
+      <p class="ep">↗ github.com/civanorak/portfolio/commit/8f3ac2e · 20 AĞU 2026</p>
+    </div>
+    <div class="ent">
+      <p class="eq">Dört kutu birbirinin aynısı gibi duruyor, hangisinin önemli olduğunu çıkaramadım.</p>
+      <p class="ed"><b>Yaptığım:</b> Yetkinlikler bölümünü hiyerarşiye soktum — iki ana alan öne, ikisi arkaya.</p>
+      <p class="ep">↗ github.com/civanorak/portfolio/commit/c14b7d0 · 22 AĞU 2026</p>
+    </div>
+    <div class="ent">
+      <p class="eq">Yatay kaydırma telefonda takılıyor, iki panelden sonra devam edemedim.</p>
+      <p class="ed"><b>Yaptığım:</b> Mobilde yatay kaydırmayı kapatıp dikey yığına düşürdüm.</p>
+      <p class="ep">↗ github.com/civanorak/portfolio/commit/5ba902f · 23 AĞU 2026</p>
+    </div>
+    <p class="tagline">Bu sitedeki eleştiriler anonim toplanır. Hiçbir e-posta, hesap veya parmak izi kullanılmaz; IP adresi saklanmaz, yalnızca hash'lenir.</p>
+  </div>
+  <p class="note">Rakiplerde bu ekran yoktur. Featurebase "şunu yayınladık" der; burada eleştirinin kendisi, cevap ve <b>doğrulanabilir kanıt</b> yan yanadır.</p>
+</div>
+
+</div>
+</body>
+</html>

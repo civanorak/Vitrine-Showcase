@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# SECRETS — never commit. This repo is public.
+#
+# IP_SALT leaking is the worst case: hashed IPs become reversible and the
+# anonymity promise (D8 / D-I4) is void. Rotate the salt immediately if it is
+# ever exposed, even in a deleted commit — git history is forever.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vercel
+.vercel/
+
+# Installed agent skills — vendored third-party content, ~2500 files.
+# These are third parties' repos under their own licences; committing them into
+# this MIT repo bloats it, buries the actual work, and vendors code we do not
+# own. They are reinstallable at any time with `npm run setup`.
+# NOTE: skills/ (project-local, ours) IS committed. Only the installed copies
+# and the runtime directory are ignored.
+.claude/skills/
+.agents/
+.claude/settings.local.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build output
+dist/
+.output/
+*.tsbuildinfo
+
+# Test artefacts
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local agent state
+.claude/settings.local.json
+
+.vercel
+.env*

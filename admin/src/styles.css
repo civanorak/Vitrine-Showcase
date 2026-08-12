@@ -1,0 +1,138 @@
+/*
+ * Dashboard styling — the portfolio's editorial "paper" identity, same palette as
+ * the visitor widget and the visitor-flow mockup. Serif for prose, mono for
+ * labels and metadata. Hand-written, no framework, no utility classes: the whole
+ * point of the stack decision is that this stays legible and owned.
+ */
+
+:root {
+  --paper: #f6f3ec;
+  --card: #ffffff;
+  --ink: #171512;
+  --graphite: #6e6a61;
+  --faint: #9b978d;
+  --hairline: #e3dfd5;
+  --accent: #2b4c7e;
+  --verm: #c73e2e;
+  --verm-wash: #fdf2f0;
+
+  --serif: ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(23, 21, 18, 0.04), 0 6px 20px rgba(23, 21, 18, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fbfaf7;
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }
+
+/* --- app shell ------------------------------------------------------------ */
+
+.app { max-width: 720px; margin: 0 auto; padding: 0 20px 96px; }
+.boot { display: grid; place-items: center; min-height: 60vh; color: var(--faint); font: 400 24px var(--serif); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 0 20px; border-bottom: 1px solid var(--hairline); margin-bottom: 18px;
+  position: sticky; top: 0; background: #fbfaf7; z-index: 5;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.logo { font: 600 19px/1 var(--serif); letter-spacing: -0.01em; }
+.logo.big { font-size: 34px; }
+.site { font: 500 10.5px var(--mono); letter-spacing: 1px; color: var(--verm); }
+
+.counters { display: flex; gap: 20px; }
+.counter { text-align: right; }
+.counter .n { display: block; font: 600 20px/1 var(--serif); }
+.counter .l { display: block; font: 500 8.5px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+.tab {
+  border: none; background: transparent; padding: 7px 14px; border-radius: 20px;
+  font: 500 12px var(--serif); color: var(--graphite); transition: background 120ms, color 120ms;
+}
+.tab:hover { background: var(--paper); }
+.tab.on { background: var(--ink); color: #fff; }
+
+.notice {
+  background: var(--verm-wash); border: 1px solid #f0cfc9; color: var(--verm);
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px;
+  font: 400 13px/1.4 var(--serif);
+}
+.empty { color: var(--graphite); font: 400 14px/1.6 var(--serif); padding: 40px 4px; max-width: 52ch; }
+
+/* --- cards ---------------------------------------------------------------- */
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius);
+  padding: 15px 16px; box-shadow: var(--shadow); transition: opacity 120ms;
+}
+.card.busy { opacity: 0.5; pointer-events: none; }
+
+.card-meta { display: flex; align-items: center; gap: 9px; }
+.card-meta .section {
+  font: 500 10px var(--mono); letter-spacing: 0.4px; color: var(--accent);
+  background: #eef2f7; border-radius: 4px; padding: 3px 7px;
+  text-decoration: none; transition: background 120ms, color 120ms;
+}
+.card-meta a.section:hover { background: var(--accent); color: #fff; }
+.card-meta a.section::after { content: " ↗"; opacity: 0.55; }
+.card-meta .reason { font: 400 13px var(--serif); color: var(--ink); }
+.card-meta .spacer, .actions .spacer { flex: 1; }
+.card-meta .device { font-size: 13px; }
+.card-meta .time { font: 400 10.5px var(--mono); color: var(--faint); }
+
+.comment { margin: 11px 0 0; font: 400 15px/1.55 var(--serif); color: var(--ink); }
+
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+
+.btn {
+  border: 1px solid var(--hairline); background: #fff; color: var(--graphite);
+  border-radius: 6px; padding: 6px 13px; font: 500 12px var(--serif); transition: all 120ms;
+}
+.btn:hover { border-color: var(--graphite); color: var(--ink); }
+.btn.ghost { background: transparent; }
+.btn.solid { background: var(--verm); border-color: var(--verm); color: #fff; }
+.btn.solid:hover { background: #b1342599; background: #a92f21; border-color: #a92f21; color: #fff; }
+.btn.full { width: 100%; padding: 11px; font-size: 14px; }
+
+/* --- editor --------------------------------------------------------------- */
+
+.editor { margin-top: 13px; display: flex; flex-direction: column; gap: 9px; }
+.ta, .in {
+  width: 100%; border: 1px solid var(--hairline); border-radius: 6px; background: var(--paper);
+  padding: 9px 11px; font: 400 14px/1.5 var(--serif); color: var(--ink); resize: vertical;
+}
+.in { font: 400 12.5px var(--mono); }
+.ta:focus, .in:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+.published-foot { margin-top: 12px; border-top: 1px dashed var(--hairline); padding-top: 12px; }
+.response { margin: 0 0 10px; font: 400 14px/1.55 var(--serif); color: var(--graphite); }
+.response::before { content: "↳ "; color: var(--verm); }
+.commit { font: 500 11px var(--mono); color: var(--accent); text-decoration: none; }
+.commit:hover { text-decoration: underline; }
+
+/* --- login ---------------------------------------------------------------- */
+
+.login-wrap { display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+.login { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+.login .logo.big { text-align: center; }
+.login-lede { margin: 0 0 6px; text-align: center; font: 400 13px/1.5 var(--serif); color: var(--graphite); }
+.login-err { min-height: 18px; text-align: center; font: 400 12px var(--serif); color: var(--verm); }
+
+@media (max-width: 560px) {
+  .topbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .counters { gap: 24px; }
+  .counter { text-align: left; }
+}

@@ -1,0 +1,14 @@
+# Files here are NOT uploaded to Vercel. The load-bearing entries are the test
+# files: Vercel turns every *.ts under api/ into a public serverless endpoint,
+# so without this an unauthenticated GET /api/leak.test would run test code in
+# production. (_lib.ts / _db.ts / _admin.ts are safe — Vercel ignores the
+# underscore-prefixed convention; test files are not covered by it.)
+api/**/*.test.ts
+
+# Dev-only harness and tooling: never part of the deployed runtime.
+scripts/
+docs/
+*.test.ts
+vitest.config.ts
+playwright.config.ts
+.agents/
