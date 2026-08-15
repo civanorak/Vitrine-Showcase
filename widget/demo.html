@@ -75,7 +75,15 @@
 
   <p class="hint">İpucu: <code>?review=1</code> ekleyerek inceleme modunu otomatik açabilirsin.</p>
 
-  <!-- The ONLY line a real host adds. Everything above is demo scaffolding. -->
-  <script defer src="../dist/v1.js" data-vitrin-site="civanorak"></script>
+  <!--
+    Dev (npm run dev): load the widget from SOURCE so Vite HMR reloads it live on
+    every edit under src/ — this is the whole point of the dev server. findScript()
+    matches on [data-vitrin-site] (not document.currentScript), so a module tag works.
+
+    Production: a real host adds exactly ONE classic line, nothing else:
+      <script defer src="https://<vitrin>.vercel.app/v1.js" data-vitrin-site="civanorak"></script>
+    (Verify that built path with `npm run build` + open this file over a static server.)
+  -->
+  <script type="module" src="/src/index.ts" data-vitrin-site="civanorak"></script>
 </body>
 </html>
