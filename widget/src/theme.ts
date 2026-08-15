@@ -33,6 +33,10 @@ export interface Theme {
   accentText: string;
   border: string;
   font: string;
+  /** Monospace family for the widget's editorial micro-labels (eyebrows, counts,
+   *  tags). Inherited from the host's code/pre so the chrome speaks the host's
+   *  own typographic voice; falls back to a system mono stack. */
+  mono: string;
   radius: string;
   dark: boolean;
 }
@@ -46,6 +50,7 @@ const DEFAULTS: Theme = {
   accentText: "#ffffff",
   border: "#e4e4e7",
   font: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   radius: "8px",
   dark: false,
 };
@@ -177,6 +182,12 @@ function detectFont(): string | null {
   return fromElements(["p", "li"], "font-family");
 }
 
+/** Monospace family from the host's code/pre. Editorial micro-labels read as the
+ *  host's own voice when they borrow its mono; a generic fallback otherwise. */
+function detectMono(): string | null {
+  return fromElements(["code", "pre", "kbd", "samp"], "font-family");
+}
+
 function detectRadius(): string | null {
   for (const sel of ["button", "input", ".card", '[class*="btn"]']) {
     for (const el of document.querySelectorAll(sel)) {
@@ -230,6 +241,9 @@ export function detectTheme(): Theme {
     const font = cssVar("--vitrin-font") ?? detectFont();
     if (font) t.font = font;
 
+    const mono = cssVar("--vitrin-mono") ?? detectMono();
+    if (mono) t.mono = mono;
+
     const radius = cssVar("--vitrin-radius") ?? detectRadius();
     if (radius) t.radius = radius;
 
@@ -250,6 +264,7 @@ export function themeVars(t: Theme): string {
     `--vt-accent-text:${t.accentText}`,
     `--vt-border:${t.border}`,
     `--vt-font:${t.font}`,
+    `--vt-mono:${t.mono}`,
     `--vt-radius:${t.radius}`,
   ].join(";");
 }
